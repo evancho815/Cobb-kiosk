@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Cobb County Government — Virtual Service Desk</title>
+  <style>
+    :root {
+      --cobb-navy: #0f2c59;
+      --cobb-blue: #1d5b9b;
+      --cobb-gold: #c59b27;
+      --bg-light: #f4f6f9;
+      --text-dark: #1a202c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, var(--cobb-navy) 0%, #163e7a 100%);
+      color: #ffffff;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 48px 32px;
+      overflow: hidden;
+    }
+
+    header {
+      text-align: center;
+      border-bottom: 3px solid var(--cobb-gold);
+      padding-bottom: 20px;
+      width: 80%;
+      max-width: 900px;
+    }
+
+    .county-kicker {
+      font-size: 1.1rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cobb-gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      text-align: center;
+    }
+
+    .instructions {
+      font-size: 1.35rem;
+      color: #dbe6f5;
+      max-width: 640px;
+      line-height: 1.5;
+    }
+
+    .call-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background-color: var(--cobb-gold);
+      color: var(--cobb-navy);
+      text-decoration: none;
+      font-size: 2rem;
+      font-weight: 800;
+      padding: 32px 64px;
+      border-radius: 18px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      border: 3px solid #ffffff;
+    }
+
+    .call-button:active {
+      transform: scale(0.97);
+      background-color: #d9ae34;
+    }
+
+    .call-button svg {
+      width: 38px;
+      height: 38px;
+      fill: var(--cobb-navy);
+      flex-shrink: 0;
+    }
+
+    footer {
+      font-size: 1rem;
+      color: #a3b8d9;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="county-kicker">Cobb County, Georgia</div>
+    <h1>Virtual Customer Service Kiosk</h1>
+  </header>
+
+  <main>
+    <p class="instructions">
+      Need assistance with county services? Tap below to connect with a Cobb County representative.
+    </p>
+
+    <!-- Dials extension 7299 directly via the RoomOS native dialer -->
+    <a class="call-button" href="sip:7299" id="callBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+      </svg>
+      Press to Talk to an Agent
+    </a>
+  </main>
+
+  <footer>
+    Cobb County Government &bull; Live Assistance
+  </footer>
+
+  <script>
+    let idleTimer;
+    const IDLE_TIMEOUT_MS = 120000;
+
+    function resetIdleTimer() {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        window.location.reload();
+      }, IDLE_TIMEOUT_MS);
+    }
+
+    ['touchstart', 'click'].forEach(evt =>
+      document.body.addEventListener(evt, resetIdleTimer, { passive: true })
+    );
+    resetIdleTimer();
+  </script>
+
+</body>
+</html>
