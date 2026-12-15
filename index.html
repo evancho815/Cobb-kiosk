@@ -31,31 +31,32 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 48px 32px;
+      padding: 56px 48px;
       overflow: hidden;
     }
 
     header {
       text-align: center;
-      border-bottom: 3px solid var(--cobb-gold);
-      padding-bottom: 20px;
-      width: 80%;
-      max-width: 900px;
+      border-bottom: 4px solid var(--cobb-gold);
+      padding-bottom: 28px;
+      width: 88%;
+      max-width: 1200px;
     }
 
     .county-kicker {
-      font-size: 1.1rem;
-      letter-spacing: 0.18em;
+      font-size: 1.65rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--cobb-gold);
-      font-weight: 700;
-      margin-bottom: 8px;
+      font-weight: 800;
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: 2.6rem;
-      font-weight: 700;
+      font-size: 3.8rem;
+      font-weight: 800;
       letter-spacing: -0.01em;
+      line-height: 1.15;
     }
 
     main {
@@ -63,32 +64,36 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 28px;
+      gap: 44px;
       text-align: center;
+      width: 100%;
     }
 
     .instructions {
-      font-size: 1.35rem;
+      font-size: 2.1rem;
       color: #dbe6f5;
-      max-width: 640px;
-      line-height: 1.5;
+      max-width: 920px;
+      line-height: 1.45;
+      font-weight: 400;
     }
 
+    /* Enlarged Primary Call Button */
     .call-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 28px;
       background-color: var(--cobb-gold);
       color: var(--cobb-navy);
       text-decoration: none;
-      font-size: 2rem;
+      font-size: 3.1rem;
       font-weight: 800;
-      padding: 32px 64px;
-      border-radius: 18px;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      padding: 52px 96px;
+      min-width: 780px;
+      border-radius: 26px;
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.42);
       transition: transform 0.15s ease, background-color 0.15s ease;
-      border: 3px solid #ffffff;
+      border: 5px solid #ffffff;
     }
 
     .call-button:active {
@@ -97,16 +102,17 @@
     }
 
     .call-button svg {
-      width: 38px;
-      height: 38px;
+      width: 58px;
+      height: 58px;
       fill: var(--cobb-navy);
       flex-shrink: 0;
     }
 
     footer {
-      font-size: 1rem;
+      font-size: 1.45rem;
       color: #a3b8d9;
       text-align: center;
+      font-weight: 500;
     }
   </style>
 </head>
@@ -122,8 +128,7 @@
       Need assistance with county services? Tap below to connect with a Cobb County representative.
     </p>
 
-    <!-- Dials extension 7299 directly via the RoomOS native dialer -->
-    <a class="call-button" href="sip:Press Call Button to Connect" id="callBtn">
+    <a class="call-button" href="sip:7299" id="callBtn">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
       </svg>
